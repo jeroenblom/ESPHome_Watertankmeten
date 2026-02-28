@@ -40,14 +40,22 @@ Een goedkope, draadloze sensor op basis van ESP32 + JSN-SR04T ultrasoon, aangest
 ESP32 DevKit          JSN-SR04T
 ─────────────         ──────────────
 GPIO 5  ──────────── TRIG
-GPIO 18 ──────────── ECHO  (via 1 kΩ voltage divider → 3.3 V)
+GPIO 18 ──────────── ECHO  (via spanningsdeler: 1 kΩ + 2 kΩ → 3.3 V)
 5 V     ──────────── VCC
 GND     ──────────── GND
 ```
 
-> **Let op:** De JSN-SR04T werkt op 5 V en geeft een 5 V ECHO-signaal terug.
-> De ESP32 GPIO-pinnen verdragen maximaal 3.3 V. Gebruik een spanningsdeler
-> (twee weerstanden: 1 kΩ + 2 kΩ) of een 5 V → 3.3 V level shifter.
+> **Belangrijk onderscheid voeding vs. GPIO-signalen:**
+>
+> - **Voeding (VIN / USB):** het ESP32 DevKit *board* accepteert 5 V via de
+>   VIN-pin of micro-USB connector — een interne LDO regelt dit terug naar 3.3 V.
+> - **GPIO-pinnen:** deze zijn **NIET 5 V-tolerant**. Volgens de Espressif
+>   datasheet is de maximale GPIO-ingangsspanning VDD + 0.3 V ≈ **3.6 V**.
+>   Het aansluiten van 5 V (ECHO-signaal van JSN-SR04T) direct op een GPIO
+>   kan de chip beschadigen.
+>
+> **Oplossing:** gebruik een spanningsdeler (1 kΩ + 2 kΩ) of een dedicated
+> 5 V → 3.3 V level shifter op de ECHO-lijn.
 
 ### 2.3 Tankdimensies (in te stellen per installatie)
 
